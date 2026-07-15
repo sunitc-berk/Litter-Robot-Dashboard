@@ -25,10 +25,8 @@ routed to the file for the month of the row's timestamp.
 Usage:
     python litter_robot_v1.py                       # run + append to logs
     python litter_robot_v1.py --log-dir "C:\\path"   # write logs elsewhere
+    python litter_robot_v1.py --no-install           # don't auto-install deps
     python litter_robot_v1.py > report.txt           # also save console report
-
-Dependencies (pylitterbot) are installed into a virtual environment from
-requirements.txt — see the README. They are not auto-installed at runtime.
 
 Credentials are taken from environment variables if set, otherwise you'll be
 prompted interactively:
@@ -48,10 +46,11 @@ import argparse
 import asyncio
 import csv
 import glob
-import importlib.util
+import importlib
 import json
 import os
 import re
+import subprocess
 import sys
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
@@ -65,7 +64,7 @@ INSIGHT_DAYS = 30
 WEIGHT_HISTORY_LIMIT = 100
 
 # Third-party packages this script needs: (import name, pip install spec)
-REQUIRED_PACKAGES = [("pylitterbot", "pylitterbot")]
+REQUIRED_PACKAGES = [("pylitterbot", "pylitterbot"), ("boto3", "boto3")]
 
 # Directory where the CSV logs are written. Set in run() from --log-dir, and
 # defaults to the folder that contains this script.
@@ -75,7 +74,12 @@ NO_DEPLOY = False  # set from --no-deploy in run(); read inside main()
 # CSV schemas
 STATUS_FIELDS = [
     "snapshot_time", "robot", "serial", "model", "online", "status",
-    "litter_pct", "litter_state", "waste_drawer_pct", "drawer_full",
+    # litter_pct is Whisker's server-side litterLevelPercentage (saturates at
+    # 90% and rarely moves). litter_pct_calc is derived locally from the raw
+    # ToF distance sensor (pylitterbot litter_level_calculated, 10% steps, can
+    # exceed 100% when overfilled) and actually tracks usage; blank while a
+    # clean cycle is running. See README.
+    "litter_pct", "litter_pct_calc", "litter_state", "waste_drawer_pct", "drawer_full",
     "cycle_count", "cycle_capacity", "cycles_after_full", "scoops_saved",
     "last_pet_weight_lbs", "clean_wait_min", "sleep_active", "hopper_status",
     "globe_motor_fault", "usb_fault", "wifi_mode", "firmware",
@@ -83,26 +87,59 @@ STATUS_FIELDS = [
 USAGE_FIELDS = ["Robot", "Activity", "Timestamp", "Value"]
 
 
-# ── Dependency check ─────────────────────────────────────────────────────────
-def check_dependencies() -> None:
-    """Verify required third-party packages are importable, exiting with setup
-    instructions if any are missing.
-
-    Dependencies are installed explicitly into a virtual environment from
-    requirements.txt (see the README); they are not auto-installed at runtime.
-    """
-    missing = [name for name in REQUIRED_PACKAGES if importlib.util.find_spec(name) is None]
-    if not missing:
-        return
+# ── Dependency bootstrap ─────────────────────────────────────────────────────
+def _pip_install(pip_spec: str) -> None:
+    """Install a package, falling back through strategies that handle
+    PEP 668 "externally-managed-environment" interpreters (e.g. uv- or
+    distro-managed Pythons that block a plain `pip install`)."""
+    base = [sys.executable, "-m", "pip", "install"]
+    attempts = [
+        base + [pip_spec],                                       # normal install
+        base + ["--break-system-packages", pip_spec],            # override PEP 668 guard
+        base + ["--user", "--break-system-packages", pip_spec],  # per-user fallback
+    ]
+    last_exc = None
+    for cmd in attempts:
+        try:
+            subprocess.check_call(cmd)
+            return
+        except subprocess.CalledProcessError as exc:
+            last_exc = exc
+            extra = " ".join(cmd[4:-1]) or "(default)"
+            print(f"[setup] install attempt failed [{extra}] — trying another method ...")
     raise SystemExit(
-        "Missing dependencies: " + ", ".join(missing) + "\n"
-        "Create a virtual environment and install the requirements:\n"
-        "    python -m venv .venv\n"
-        "    source .venv/bin/activate        # macOS/Linux\n"
-        "    .venv\\Scripts\\activate           # Windows\n"
-        "    pip install -r requirements.txt\n"
-        "Then run this script with that environment's Python."
+        f"[setup] Could not install '{pip_spec}' automatically: {last_exc}\n"
+        f"Your Python looks like an 'externally-managed' environment. "
+        f"Fix it one of these ways:\n"
+        f"  1) Create & use a virtual environment:\n"
+        f"       python -m venv .venv\n"
+        f"       .venv\\Scripts\\activate          (Windows)\n"
+        f"       pip install {pip_spec}\n"
+        f"  2) If you use uv:   uv pip install {pip_spec}\n"
+        f"  3) Force it:        {sys.executable} -m pip install --break-system-packages {pip_spec}"
     )
+
+
+def ensure_dependencies(auto_install: bool = True) -> None:
+    """Ensure required third-party packages are importable.
+
+    If a package is missing and auto_install is True, install it with pip using
+    the current interpreter. If auto_install is False, exit with instructions.
+    """
+    for import_name, pip_spec in REQUIRED_PACKAGES:
+        try:
+            importlib.import_module(import_name)
+        except ImportError:
+            if not auto_install:
+                raise SystemExit(
+                    f"Missing dependency '{import_name}'.\n"
+                    f"Install it with:\n    {sys.executable} -m pip install {pip_spec}\n"
+                    f"(or re-run without --no-install to install automatically)."
+                )
+            print(f"[setup] '{import_name}' not found — installing '{pip_spec}' ...")
+            _pip_install(pip_spec)
+            importlib.invalidate_caches()
+            importlib.import_module(import_name)
 
 
 # ── Credentials ──────────────────────────────────────────────────────────────
@@ -230,7 +267,29 @@ def _read_existing(path: Path) -> "list[dict]":
         return list(csv.DictReader(f))
 
 
+def _migrate_header(path: Path, fields: "list[str]") -> None:
+    """If an existing CSV's header doesn't match `fields` (e.g. a column was
+    added to the schema mid-month), rewrite the file in place with the new
+    header, filling missing columns with '' for the old rows."""
+    if not path.exists():
+        return
+    with path.open("r", newline="", encoding="utf-8") as f:
+        reader = csv.reader(f)
+        header = next(reader, None)
+    if header is None or header == fields:
+        return
+    old_rows = _read_existing(path)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    with tmp.open("w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=fields)
+        writer.writeheader()
+        for row in old_rows:
+            writer.writerow({k: row.get(k, "") for k in fields})
+    tmp.replace(path)
+
+
 def _append_rows(path: Path, fields: "list[str]", rows: "list[dict]") -> None:
+    _migrate_header(path, fields)
     new_file = not path.exists()
     with path.open("a", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=fields)
@@ -502,15 +561,51 @@ def _gather_dashboard_events(log_dir: str):
 
 
 def _latest_status(log_dir: str):
-    """Most recent status row per robot, across all monthly status logs."""
+    """Most recent status row per robot, across all monthly status logs.
+
+    litter_pct_calc is carried forward from the most recent row that has a
+    non-blank value, since snapshots taken mid clean-cycle log it blank
+    (the ToF sensor can't see the litter bed while the globe is rotated)."""
     latest = {}
+    latest_calc = {}
     for fn in glob.glob(os.path.join(log_dir, "litter_robot_logs_*.csv")):
         with open(fn, newline="", encoding="utf-8") as f:
             for r in csv.DictReader(f):
                 rb = r.get("robot")
-                if rb and (rb not in latest or r["snapshot_time"] > latest[rb]["snapshot_time"]):
+                if not rb:
+                    continue
+                if rb not in latest or r["snapshot_time"] > latest[rb]["snapshot_time"]:
                     latest[rb] = r
+                calc = (r.get("litter_pct_calc") or "").strip()
+                if calc and (rb not in latest_calc or r["snapshot_time"] > latest_calc[rb][0]):
+                    latest_calc[rb] = (r["snapshot_time"], calc)
+    for rb, row in latest.items():
+        if not (row.get("litter_pct_calc") or "").strip() and rb in latest_calc:
+            row["litter_pct_calc"] = latest_calc[rb][1]
     return latest
+
+
+def _litter_history(log_dir: str):
+    """Per robot, per day (YYYY-MM-DD): the last non-blank litter_pct_calc
+    snapshot of that day, across all monthly status logs."""
+    hist: "dict[str, dict[str, tuple]]" = {}
+    for fn in glob.glob(os.path.join(log_dir, "litter_robot_logs_*.csv")):
+        with open(fn, newline="", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                rb = r.get("robot")
+                calc = (r.get("litter_pct_calc") or "").strip()
+                ts = r.get("snapshot_time") or ""
+                if not rb or not calc or len(ts) < 10:
+                    continue
+                try:
+                    val = int(float(calc))
+                except ValueError:
+                    continue
+                day = ts[:10]
+                cur = hist.setdefault(rb, {}).get(day)
+                if cur is None or ts > cur[0]:
+                    hist[rb][day] = (ts, val)
+    return {rb: {d: v[1] for d, v in days.items()} for rb, days in hist.items()}
 
 
 def _resolve_dashboard_paths(log_dir: str):
@@ -567,6 +662,28 @@ def generate_dashboard(log_dir: str):
 
     daily_lr1, daily_lr2 = series("LR4-1"), series("LR4-2")
 
+    # Litter level history (sensor-derived litter_pct_calc), one point per day
+    # on the same continuous date axis as the daily cycle series. Days without
+    # a snapshot carry the previous value forward (rows are only logged on
+    # change, so "no row" means "unchanged"); days before the first reading
+    # are null.
+    lhist = _litter_history(log_dir)
+    def litter_series(rb):
+        out, last = [], None
+        if not cycle_dates:
+            return out
+        by_day = lhist.get(rb, {})
+        d = cycle_dates[0]
+        while d <= cycle_dates[-1]:
+            key = d.strftime("%Y-%m-%d")
+            if key in by_day:
+                last = by_day[key]
+            out.append({"date": key, "pct": last})
+            d = d + timedelta(days=1)
+        return out
+
+    litter_lr1, litter_lr2 = litter_series("LR4-1"), litter_series("LR4-2")
+
     # Visits (weight recordings); cat identified by weight.
     visits, latest_w = [], {}
     for rb, ts, a, v in events:
@@ -594,9 +711,14 @@ def generate_dashboard(log_dir: str):
             scoops_total += int(s.get("scoops_saved") or 0)
         except ValueError:
             pass
+        try:
+            litter_calc = int(float(s["litter_pct_calc"])) if s.get("litter_pct_calc") else None
+        except (ValueError, TypeError):
+            litter_calc = None
         robots.append({
             "name": rb, "alias": ROBOT_ALIASES.get(rb, ""),
             "litter": int(float(s.get("litter_pct") or 0)),
+            "litter_calc": litter_calc,
             "drawer": int(float(s.get("waste_drawer_pct") or 0)),
             "online": online, "drawerFull": (s.get("drawer_full") == "Yes"),
             "cycles": f"{int(s.get('cycle_count') or 0):,}",
@@ -626,15 +748,20 @@ def generate_dashboard(log_dir: str):
     online_str = f"{n_online} / {len(robots)}"
     scoops_str = f"{scoops_total:,}"
 
-    data_json = json.dumps({"daily_lr1": daily_lr1, "daily_lr2": daily_lr2, "visits": visits})
+    data_json = json.dumps({"daily_lr1": daily_lr1, "daily_lr2": daily_lr2,
+                            "litter_lr1": litter_lr1, "litter_lr2": litter_lr2,
+                            "visits": visits})
 
     def robot_js(r):
-        return ("{name:%s,alias:%s,litter:%d,drawer:%d,online:%s,drawerFull:%s,"
-                "cycles:%s,nightlight:%s,update:false,daily:DATA.%s}" % (
-                    json.dumps(r["name"]), json.dumps(r["alias"]), r["litter"], r["drawer"],
-                    "true" if r["online"] else "false",
-                    "true" if r["drawerFull"] else "false",
-                    json.dumps(r["cycles"]), json.dumps(r["nightlight"]), r["daily_key"]))
+        litter_key = r["daily_key"].replace("daily_", "litter_")
+        tpl = ("{name:%s,alias:%s,litter:%d,litterCalc:%s,drawer:%d,online:%s,drawerFull:%s,"
+               "cycles:%s,nightlight:%s,update:false,daily:DATA.%s,hist:DATA.%s}")
+        return tpl % (
+            json.dumps(r["name"]), json.dumps(r["alias"]), r["litter"],
+            json.dumps(r["litter_calc"]), r["drawer"],
+            "true" if r["online"] else "false",
+            "true" if r["drawerFull"] else "false",
+            json.dumps(r["cycles"]), json.dumps(r["nightlight"]), r["daily_key"], litter_key)
 
     robots_js = "[\n " + ",\n ".join(robot_js(r) for r in robots) + "\n]"
     cats_json = json.dumps(cats)
@@ -844,11 +971,27 @@ async def main() -> None:
 
             # ── Levels & Cycles ──────────────────────────────────────────────
             sub("Levels & Cycles")
-            print(f"  Litter Level         : {fmt_pct(robot.litter_level)}  ({fmt(robot.litter_level_state)})")
+            # litter_level is Whisker's server-side litterLevelPercentage —
+            # it saturates at 90% and lags. litter_level_calculated is derived
+            # from the raw ToF distance sensor and actually tracks usage.
             try:
-                print(f"  Litter Level (calc)  : {fmt_pct(robot.litter_level_calculated)}")
+                litter_calc = robot.litter_level_calculated
+            except Exception:
+                litter_calc = None
+            # While the globe is rotated (clean cycle) the ToF sensor can't
+            # see the litter bed and reads ~empty. pylitterbot smooths this
+            # over within a long-lived process, but every run of this script
+            # is a fresh process, so mid-cycle it returns a bogus 0%. Record
+            # blank instead; the dashboard carries the last good value forward.
+            try:
+                raw = getattr(robot, "_data", {}) or {}
+                if raw.get("robotStatus") == "ROBOT_CLEAN" or "litterLevel" not in raw:
+                    litter_calc = None
             except Exception:
                 pass
+            print(f"  Litter Level         : {fmt_pct(robot.litter_level)}  ({fmt(robot.litter_level_state)})")
+            if litter_calc is not None:
+                print(f"  Litter Level (calc)  : {fmt_pct(litter_calc)}")
             print(f"  Waste Drawer         : {fmt_pct(robot.waste_drawer_level)}")
             print(f"  Drawer Full?         : {yn(robot.is_waste_drawer_full)}")
             print(f"  Drawer Full Indicator: {yn(robot.is_drawer_full_indicator_triggered)}")
@@ -900,6 +1043,7 @@ async def main() -> None:
                 "online": yn(robot.is_online),
                 "status": robot.status_text,
                 "litter_pct": "" if robot.litter_level is None else round(robot.litter_level),
+                "litter_pct_calc": "" if litter_calc is None else round(litter_calc),
                 "litter_state": fmt(robot.litter_level_state),
                 "waste_drawer_pct": "" if robot.waste_drawer_level is None else round(robot.waste_drawer_level),
                 "drawer_full": yn(robot.is_waste_drawer_full),
@@ -1043,42 +1187,6 @@ async def main() -> None:
         except Exception as exc:
             print(f"  Could not write CSV logs: {exc}")
 
-        # ── Rebuild the HTML dashboard from the CSV logs ──────────────────────
-        section("📈  DASHBOARD")
-        outputs = []
-        try:
-            info = generate_dashboard(LOG_DIR)
-            if info:
-                print(f"  Rebuilt: {info['output']}")
-                print(f"  History : {info['date_min']} → {info['date_max']}  ·  {info['visits']:,} visits plotted")
-                print(f"  Source  : CSV logs + historical exports (txt report no longer used)")
-                outputs.append((info["output"], S3_KEY))
-        except Exception as exc:
-            print(f"  Could not generate litter dashboard: {exc}")
-
-        # Cat health - generated independently of the litter dashboard above.
-        try:
-            cinfo = generate_cat_health_dashboard(LOG_DIR)
-            if cinfo:
-                print(f"  Rebuilt: {cinfo['output']}  ({cinfo['visits']:,} visits)")
-                outputs.append((cinfo["output"], S3_KEY_CAT))
-        except Exception as exc:
-            print(f"  Could not generate cat health dashboard: {exc}")
-
-        # Batch runs - generated independently.
-        try:
-            binfo = generate_batch_dashboard(LOG_DIR)
-            if binfo:
-                print(f"  Rebuilt: {binfo['output']}  ({binfo['runs']:,} runs logged)")
-                outputs.append((binfo["output"], S3_KEY_BATCH))
-        except Exception as exc:
-            print(f"  Could not generate batch dashboard: {exc}")
-
-        if len(outputs) < 3:
-            print(f"  WARNING: only {len(outputs)}/3 dashboards were generated; "
-                  f"missing ones will not be uploaded (see messages above).")
-        if outputs and not NO_DEPLOY:
-            deploy_dashboards(outputs)
 
         print(f"\n{'─' * 60}")
         print(f"  Report generated: {fmt_dt(datetime.now())}")
@@ -1091,6 +1199,11 @@ async def main() -> None:
 def parse_args(argv=None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Litter-Robot 4 monitor — full extraction + monthly CSV logging."
+    )
+    parser.add_argument(
+        "--no-install",
+        action="store_true",
+        help="Do not auto-install missing dependencies; exit with instructions instead.",
     )
     parser.add_argument(
         "--log-dir",
@@ -1203,6 +1316,46 @@ def _force_utf8_output() -> None:
                 pass
 
 
+def build_and_deploy_dashboards(log_dir):
+    """Rebuild all three dashboards from the CSV logs and (optionally) deploy them.
+    Called after the run's applog row has been written, so the batch dashboard
+    includes the run that just finished. Each dashboard is generated independently;
+    a failure is noted but never aborts the run."""
+    section("\U0001F4C8  DASHBOARDS")
+    outputs = []
+    try:
+        info = generate_dashboard(log_dir)
+        if info:
+            print(f"  Rebuilt: {info['output']}")
+            print(f"  History : {info['date_min']} \u2192 {info['date_max']}  \u00b7  {info['visits']:,} visits plotted")
+            print(f"  Source  : CSV logs + historical exports")
+            outputs.append((info["output"], S3_KEY))
+    except Exception as exc:
+        print(f"  Could not generate litter dashboard: {exc}")
+
+    try:
+        cinfo = generate_cat_health_dashboard(log_dir)
+        if cinfo:
+            print(f"  Rebuilt: {cinfo['output']}  ({cinfo['visits']:,} visits)")
+            outputs.append((cinfo["output"], S3_KEY_CAT))
+    except Exception as exc:
+        print(f"  Could not generate cat health dashboard: {exc}")
+
+    try:
+        binfo = generate_batch_dashboard(log_dir)
+        if binfo:
+            print(f"  Rebuilt: {binfo['output']}  ({binfo['runs']:,} runs logged)")
+            outputs.append((binfo["output"], S3_KEY_BATCH))
+    except Exception as exc:
+        print(f"  Could not generate batch dashboard: {exc}")
+
+    if len(outputs) < 3:
+        print(f"  WARNING: only {len(outputs)}/3 dashboards were generated; "
+              f"missing ones will not be uploaded (see messages above).")
+    if outputs and not NO_DEPLOY:
+        deploy_dashboards(outputs)
+
+
 def run() -> None:
     global LOG_DIR, NO_DEPLOY
     _force_utf8_output()
@@ -1224,7 +1377,7 @@ def run() -> None:
     status, error = "ok", ""
     try:
         # Make sure third-party deps (pylitterbot) are available before we import them.
-        check_dependencies()
+        ensure_dependencies(auto_install=not args.no_install)
 
         # On Windows, aiohttp's default Proactor loop can raise noisy "Event loop is
         # closed" errors on shutdown; the Selector loop avoids that.
@@ -1240,7 +1393,14 @@ def run() -> None:
         error = _oneline(f"{type(exc).__name__}: {exc}")
         raise
     finally:
+        # Write this run's applog row FIRST so the batch dashboard (rebuilt next)
+        # includes the run that just finished, then build + deploy the dashboards.
         _append_applog(LOG_DIR, start, status, error)
+        if status == "ok":
+            try:
+                build_and_deploy_dashboards(LOG_DIR)
+            except Exception as exc:
+                print(f"  Could not build/deploy dashboards: {exc}")
 
 
 if __name__ == "__main__":

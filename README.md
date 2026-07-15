@@ -156,7 +156,8 @@ snapshot, so the file stays compact.
 | `robot` | LR4-1 or LR4-2 |
 | `serial`, `model` | Device serial and model |
 | `online`, `status` | Connectivity and current state (e.g. Ready) |
-| `litter_pct`, `litter_state` | Litter level % and state (e.g. OPTIMAL) |
+| `litter_pct`, `litter_state` | Litter level % and state (e.g. OPTIMAL) as reported by the Whisker app/server (`litterLevelPercentage`). **Caveat:** this value is computed server-side, saturates at 90% (never reads higher, even overfilled), and only drops once the litter falls well below the fill line — so it sits at 90 almost all the time. |
+| `litter_pct_calc` | Litter level % derived locally from the raw time-of-flight distance sensor (`litterLevel`, mm — ~441 = full, ~471 = very low; pylitterbot `litter_level_calculated`). Moves in 10% steps, can exceed 100% when filled above the MAX line, and actually tracks usage. Added 2026-07-15; blank in older rows. Also blank when the snapshot lands mid clean-cycle — the globe is rotated then, so the sensor can't see the litter bed and would read a bogus 0%; the dashboard carries the last good value forward. |
 | `waste_drawer_pct`, `drawer_full` | Waste drawer fill % and full flag |
 | `cycle_count`, `cycle_capacity`, `cycles_after_full` | Clean-cycle counters |
 | `scoops_saved` | Lifetime scoops saved |
@@ -204,10 +205,11 @@ robot name.
 
 ## Setup
 
-You only need to do this once. First, install the one library the script depends on:
+You only need to do this once. The script auto-installs its two dependencies
+(`pylitterbot` and `boto3`) on first run, or you can install them yourself:
 
 ```bash
-pip install pylitterbot
+pip install pylitterbot boto3
 ```
 
 Then give the script your Whisker login. It reads these from environment variables so
@@ -230,9 +232,8 @@ them stick for the automatic scheduled task, see the **Scheduled task** section 
 
 ## Run
 
-Once setup is done, run the monitor from the repo root with the virtual environment
-active (`source .venv/bin/activate`, or `.venv\Scripts\activate` on Windows). Each run
-prints a readable report and appends any new data to the logs:
+Once setup is done, run the monitor from the repo root. Each run prints a readable
+report and appends any new data to the logs:
 
 ```bash
 python code/litter_robot_v1.py --log-dir live_logs     # run + append to live_logs/
@@ -252,18 +253,8 @@ own so the history fills in around the clock. On Windows that's a scheduled task
 - **Register / re-register:** double-click `code\schedule_tonight.bat` (it runs
   `schedule_litter_robot.ps1` for you). It will ask for administrator rights and your
   Windows password — the password lets the task run *whether or not you're logged on*.
-  Re-run this any time you move the project, so the task picks up the new location.
-- **Project location:** the task auto-detects the project folder from the script's own
-  location, so it works wherever you keep the repo — no editing required. To register
-  against a copy in a different folder, pass `-WorkDir` (run it from a terminal rather
-  than double-clicking):
-
-  ```powershell
-  code\schedule_tonight.bat -WorkDir "D:\path\to\Litter-Robot-Dashboard"
-  ```
-- **Virtual environment:** the task runs the project's `.venv\Scripts\python.exe`, so
-  create the virtual environment on that machine first (see **Setup**). The registration
-  script warns if it can't find it.
+  Re-run this any time you move files, so the task picks up the current
+  `code\litter_robot_v1.py` path.
 - **Schedule:** the task `LitterRobotHourly` runs once an hour, indefinitely, around the clock.
 - **Output:** the task passes `--log-dir ...\live_logs`, so logs land in `live_logs/`.
 - **Credentials & config:** because the task runs on its own (and may run under a

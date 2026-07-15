@@ -283,6 +283,7 @@ h2{font-size:14.9px;text-transform:uppercase;letter-spacing:1.3px;color:var(--mu
 if(window.Chart){Chart.defaults.font.size=13.8;Chart.defaults.font.family='Tahoma,Verdana,sans-serif';}
 const DATA = __DATA_JSON__;
 const CAT_COLOR = {Mochi:'#f59e0b', Socks:'#ef4444', Mittens:'#8b5cf6'};
+const ROBOT_COLOR = {'LR4-1':'#3b82f6', 'LR4-2':'#059669'};
 const CATS=['Mochi','Socks','Mittens'];
 function catSVG(n){
  if(n==='Socks') return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
@@ -325,10 +326,13 @@ function catSVG(n){
    <g stroke-linecap="round" stroke-width="1.2"><path d="M34 62 L14 58 M34 66 L15 68" stroke="#cfd3da"/><path d="M66 62 L86 58 M66 66 L85 68" stroke="#aeb4bc"/></g></svg>`;
 }
 function robotSVG(r,idx,avg){
- const litCol = r.litter >= 50 ? '#2e9e62' : (r.litter >= 30 ? '#d99a2f' : '#d4513f');
- const litTint = r.litter >= 50 ? ['#f1faf4','#c4e6d0','#8fcaa1']
-               : r.litter >= 30 ? ['#fdf7e9','#f1dda3','#e3c067']
-               :                   ['#fcefec','#f2c2b8','#e58d7e'];
+ // Show the ToF-sensor-derived litter level (tracks real usage); fall back to
+ // the Whisker app value only when no sensor reading has been logged yet.
+ const litv = r.litterCalc==null ? r.litter : r.litterCalc;
+ const litCol = litv >= 50 ? '#2e9e62' : (litv >= 30 ? '#d99a2f' : '#d4513f');
+ const litTint = litv >= 50 ? ['#f1faf4','#c4e6d0','#8fcaa1']
+               : litv >= 30 ? ['#fdf7e9','#f1dda3','#e3c067']
+               :               ['#fcefec','#f2c2b8','#e58d7e'];
  const dCol = r.drawer >= 85 ? '#d4513f' : (r.drawer >= 70 ? '#d99a2f' : '#2e9e62');
  const dStatus = r.drawer >= 85 ? 'EMPTY NOW' : (r.drawer >= 70 ? 'EMPTY SOON' : 'OK');
  const N=8, lit=Math.round(r.drawer/100*N), x0=62, w=7.6, gap=2.4;
@@ -356,8 +360,8 @@ function robotSVG(r,idx,avg){
   <path d="M99 150 L45 117 L53 151 Z" fill="#b0c6e6" opacity=".6" stroke="#7c828e" stroke-width="1.4"/>
   <path d="M52 132 L67 141 M56 124 L78 137 M62 119 L84 133" stroke="#6b7280" stroke-width="1" opacity=".55"/>
   <!-- center: litter % (colored green/yellow/red by level) -->
-  <text x="100" y="92" text-anchor="middle" font-family="Tahoma,Verdana,sans-serif" font-weight="800" font-size="27" fill="${litCol}">${r.litter}%</text>
-  <text x="100" y="107" text-anchor="middle" font-family="Tahoma,Verdana,sans-serif" font-weight="700" font-size="9" letter-spacing="1.4" fill="#6b7280">LITTER</text>
+  <text x="100" y="92" text-anchor="middle" font-family="Tahoma,Verdana,sans-serif" font-weight="800" font-size="27" fill="${litCol}">${litv}%</text>
+  <text x="100" y="107" text-anchor="middle" font-family="Tahoma,Verdana,sans-serif" font-weight="700" font-size="9" letter-spacing="1.4" fill="#6b7280">LITTER LEVEL</text>
   <!-- drawer label -->
   <text x="100" y="236" text-anchor="middle" font-family="Tahoma,Verdana,sans-serif" font-weight="800" font-size="13" fill="${dCol}">DRAWER ${r.drawer}% · ${dStatus}</text>
   <!-- control nub -->
@@ -422,6 +426,39 @@ function render(){
  document.getElementById('strip').innerHTML=strip.map(t=>
   `<div class="s"><div class="ico">${t.ico}</div><div><div class="v">${t.v}</div><div class="l">${t.l}</div></div></div>`).join('');
 
+ // ---- litter level history panel (V2 strip at the bottom of each robot card) ----
+ function litterPanelHTML(r){
+  const BAR_COLOR = '#5b7fb9';  // same as the clean-cycles bars
+  const sd = RANGE==='all' ? r.hist : r.hist.slice(-RDAYS[RANGE]);
+  const label = 'Litter level % · ' + (RANGE==='all' ? 'all time' : 'last '+RDAYS[RANGE]+' days');
+  const vals = sd.map(x=>x.pct);
+  const lastIdx = (()=>{ for(let i=vals.length-1;i>=0;i--) if(vals[i]!=null) return i; return -1; })();
+  const cur = lastIdx>=0 ? vals[lastIdx] : (r.litterCalc==null ? r.litter : r.litterCalc);
+  let body;
+  if(lastIdx<0){
+    body = `<div style="color:var(--muted);font-size:12.6px;padding:16px 0 15px">Collecting data — the chart fills in as hourly readings accumulate.</div>`;
+  } else {
+    // one bar per day, matching the clean-cycles bars; dashed line marks the 100% MAX fill
+    const W=320, H=56, ymax=130, n=vals.length;
+    const slot=W/n, gap=n>60?0:2, bw=Math.max(1.5, slot-gap), rx=bw>=4?2:0;
+    const bars=sd.map((p,i)=>{
+      if(p.pct==null) return '';
+      const h=Math.max(2,(Math.min(p.pct,ymax)/ymax)*H);
+      return `<rect x="${(i*slot+gap/2).toFixed(1)}" y="${(H-h).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="${rx}" fill="${BAR_COLOR}" opacity=".9"><title>${fmtMD(p.date)} · ${p.pct}%</title></rect>`;
+    }).join('');
+    const maxY=(H-(100/ymax)*H).toFixed(1);
+    body = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="width:100%;height:${H}px;display:block">
+      ${bars}
+      <line x1="0" y1="${maxY}" x2="${W}" y2="${maxY}" stroke="#9aa3b2" stroke-width="1" stroke-dasharray="4,4" opacity=".8"/></svg>`;
+  }
+  return `<div style="border-top:1px solid var(--line);margin-top:11px;padding-top:10px">
+    <div class="sparkwrap" style="margin:0"><div class="yaxis"><span>130</span><span>65</span><span>0</span></div>
+      <div style="flex:1;border-left:1px solid var(--line);border-bottom:1px solid var(--line);padding-left:4px">${body}</div></div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline">
+      <div class="sparklab">${label}</div>
+      <b style="font-size:13.8px;color:${BAR_COLOR}">${cur}%</b></div></div>`;
+ }
+
  // ---- robots ----
  document.getElementById('robots').innerHTML=robots.map((r,i)=>{
   const x=deriv(r); const mx=Math.max(1,...x.series);
@@ -429,7 +466,10 @@ function render(){
   const col=CAT_COLOR[x.lc.cat];
   const splab = RANGE==='all'?'Clean cycles · monthly, all time':'Clean cycles · last '+RDAYS[RANGE]+' days';
   return `<div class="card robot-card">
-    <div class="robot-ico">${robotSVG(r,i,x.avg)}</div>
+    <div class="robot-ico">${robotSVG(r,i,x.avg)}
+      <div class="lastcat" style="margin-top:12px;padding:8px 9px"><div class="av" style="background:${col}22">${catSVG(x.lc.cat)}</div>
+        <div style="min-width:0"><b>${x.lc.cat}</b> visited<div class="s" style="font-size:12px">${new Date(x.lc.dt).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})} · ${x.lc.weight} lb</div></div></div>
+    </div>
     <div class="robot-info">
       <div class="robot-topline">
         <span class="robot-name">${r.name}</span><span class="robot-alias">${r.alias}</span>
@@ -444,8 +484,7 @@ function render(){
       <div class="sparkwrap"><div class="yaxis"><span>${mx}</span><span>${Math.round(mx/2)}</span><span>0</span></div>
         <div class="sparkplot">${sp}</div></div>
       <div class="sparklab">${splab}</div>
-      <div class="lastcat"><div class="av" style="background:${col}22">${catSVG(x.lc.cat)}</div>
-        <div><b>${x.lc.cat}</b> visited last<div class="s">${new Date(x.lc.dt).toLocaleString('en-US',{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})} · ${x.lc.weight} lb</div></div></div>
+      ${litterPanelHTML(r)}
     </div></div>`;}).join('');
 
  // ---- cats ----
@@ -520,8 +559,8 @@ function render(){
  document.getElementById('usageH2').textContent='Usage — '+rangeLabel()+(unit==='month'?' (monthly)':'');
  charts.push(new Chart(document.getElementById('dailyChart'),{type:'bar',
    data:{labels,datasets:[
-     {label:'LR4-1',data:s1,backgroundColor:'#5b7fb9',borderRadius:4},
-     {label:'LR4-2',data:s2,backgroundColor:'#10b981',borderRadius:4}]},
+     {label:'LR4-1',data:s1,backgroundColor:ROBOT_COLOR['LR4-1'],borderRadius:4},
+     {label:'LR4-2',data:s2,backgroundColor:ROBOT_COLOR['LR4-2'],borderRadius:4}]},
    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:m}}},
      scales:{x:{grid:{color:g},ticks:{color:m,maxRotation:0,autoSkip:true,maxTicksLimit:14}},
        y:{grid:{color:g},ticks:{color:m},title:{display:true,text:unit==='month'?'Clean cycles / month':'Clean cycles',color:m}}}}}));

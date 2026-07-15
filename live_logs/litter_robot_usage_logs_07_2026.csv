@@ -1,0 +1,722 @@
+Robot,Activity,Timestamp,Value
+LR4-2,Cat Detected,2026-07-01 03:37,-
+LR4-2,Pet Weight Recorded,2026-07-01 03:38,18.7 lbs
+LR4-2,Clean Cycle In Progress,2026-07-01 03:45,-
+LR4-2,Clean Cycles,2026-07-01 03:45,2018
+LR4-2,DFILevelPercent,2026-07-01 03:46,-
+LR4-2,Clean Cycle Complete,2026-07-01 03:47,-
+LR4-2,Cat Detected,2026-07-01 03:51,-
+LR4-2,Pet Weight Recorded,2026-07-01 03:53,16.13 lbs
+LR4-2,Clean Cycles,2026-07-01 04:00,2019
+LR4-2,Clean Cycle In Progress,2026-07-01 04:00,-
+LR4-2,DFILevelPercent,2026-07-01 04:01,-
+LR4-2,Clean Cycle Complete,2026-07-01 04:02,-
+LR4-1,Cat Detected,2026-07-01 06:32,-
+LR4-1,Pet Weight Recorded,2026-07-01 06:34,11.5 lbs
+LR4-1,Clean Cycles,2026-07-01 06:41,2367
+LR4-1,Clean Cycle In Progress,2026-07-01 06:41,-
+LR4-1,DFILevelPercent,2026-07-01 06:42,-
+LR4-1,Clean Cycle Complete,2026-07-01 06:43,-
+LR4-1,Cat Detected,2026-07-01 07:08,-
+LR4-1,Pet Weight Recorded,2026-07-01 07:09,11.48 lbs
+LR4-1,Clean Cycles,2026-07-01 07:16,2368
+LR4-1,Clean Cycle In Progress,2026-07-01 07:16,-
+LR4-1,DFILevelPercent,2026-07-01 07:17,-
+LR4-1,Clean Cycle Complete,2026-07-01 07:18,-
+LR4-1,Cat Detected,2026-07-01 17:11,-
+LR4-1,Pet Weight Recorded,2026-07-01 17:12,16.46 lbs
+LR4-1,Clean Cycle In Progress,2026-07-01 17:19,-
+LR4-1,Clean Cycles,2026-07-01 17:19,2369
+LR4-1,DFILevelPercent,2026-07-01 17:20,-
+LR4-1,Clean Cycle Complete,2026-07-01 17:22,-
+LR4-1,Cat Detected,2026-07-01 19:08,-
+LR4-1,Pet Weight Recorded,2026-07-01 19:09,11.5 lbs
+LR4-1,Clean Cycles,2026-07-01 19:16,2370
+LR4-1,Clean Cycle In Progress,2026-07-01 19:16,-
+LR4-1,DFILevelPercent,2026-07-01 19:17,-
+LR4-1,Clean Cycle Complete,2026-07-01 19:18,-
+LR4-2,Cat Detected,2026-07-01 21:05,-
+LR4-2,Pet Weight Recorded,2026-07-01 21:06,19 lbs
+LR4-2,Clean Cycle In Progress,2026-07-01 21:13,-
+LR4-2,Clean Cycles,2026-07-01 21:13,2020
+LR4-2,Cat Sensor Interrupted,2026-07-01 21:14,-
+LR4-2,DFILevelPercent,2026-07-01 21:15,-
+LR4-2,Clean Cycle Complete,2026-07-01 21:16,-
+LR4-2,Cat Detected,2026-07-02 01:28,-
+LR4-2,Pet Weight Recorded,2026-07-02 01:29,18.5 lbs
+LR4-2,Clean Cycle In Progress,2026-07-02 01:36,-
+LR4-2,Clean Cycles,2026-07-02 01:36,2021
+LR4-2,DFILevelPercent,2026-07-02 01:37,-
+LR4-2,Clean Cycle Complete,2026-07-02 01:38,-
+LR4-2,Cat Detected,2026-07-02 07:39,-
+LR4-1,Cat Detected,2026-07-02 07:40,-
+LR4-2,Pet Weight Recorded,2026-07-02 07:40,16.09 lbs
+LR4-1,Pet Weight Recorded,2026-07-02 07:41,16.2 lbs
+LR4-2,Clean Cycle In Progress,2026-07-02 07:47,-
+LR4-2,Clean Cycles,2026-07-02 07:47,2022
+LR4-1,Clean Cycles,2026-07-02 07:48,2371
+LR4-1,Clean Cycle In Progress,2026-07-02 07:48,-
+LR4-2,DFILevelPercent,2026-07-02 07:48,-
+LR4-1,DFILevelPercent,2026-07-02 07:49,-
+LR4-1,Cat Sensor Interrupted,2026-07-02 07:49,-
+LR4-2,Clean Cycle Complete,2026-07-02 07:49,-
+LR4-1,Clean Cycle Complete,2026-07-02 07:50,-
+LR4-1,Cat Detected,2026-07-02 09:00,-
+LR4-2,Cat Detected,2026-07-02 09:03,-
+LR4-2,Pet Weight Recorded,2026-07-02 09:05,11.69 lbs
+LR4-1,Clean Cycle In Progress,2026-07-02 09:07,-
+LR4-1,Clean Cycles,2026-07-02 09:07,2372
+LR4-1,DFILevelPercent,2026-07-02 09:08,-
+LR4-1,Clean Cycle Complete,2026-07-02 09:09,-
+LR4-2,Clean Cycles,2026-07-02 09:12,2023
+LR4-2,Clean Cycle In Progress,2026-07-02 09:12,-
+LR4-2,DFILevelPercent,2026-07-02 09:13,-
+LR4-2,Clean Cycle Complete,2026-07-02 09:14,-
+LR4-2,Cat Detected,2026-07-02 09:36,-
+LR4-2,Pet Weight Recorded,2026-07-02 09:37,19.78 lbs
+LR4-2,Clean Cycle In Progress,2026-07-02 09:44,-
+LR4-2,Clean Cycles,2026-07-02 09:44,2024
+LR4-2,DFILevelPercent,2026-07-02 09:45,-
+LR4-2,Clean Cycle Complete,2026-07-02 09:46,-
+LR4-2,Cat Detected,2026-07-02 09:48,-
+LR4-2,Pet Weight Recorded,2026-07-02 09:50,11.62 lbs
+LR4-2,Clean Cycles,2026-07-02 09:57,2025
+LR4-2,Clean Cycle In Progress,2026-07-02 09:57,-
+LR4-2,DFILevelPercent,2026-07-02 09:58,-
+LR4-2,Clean Cycle Complete,2026-07-02 09:59,-
+LR4-1,Clean Cycle In Progress,2026-07-02 14:11,-
+LR4-1,Clean Cycles,2026-07-02 14:11,2373
+LR4-1,Cat Detected,2026-07-02 14:11,-
+LR4-2,Clean Cycle In Progress,2026-07-02 14:11,-
+LR4-2,Clean Cycles,2026-07-02 14:11,2026
+LR4-2,Cat Detected,2026-07-02 14:11,-
+LR4-1,DFILevelPercent,2026-07-02 14:13,-
+LR4-2,DFILevelPercent,2026-07-02 14:13,-
+LR4-1,Clean Cycle Complete,2026-07-02 14:14,-
+LR4-2,Clean Cycle Complete,2026-07-02 14:14,-
+LR4-2,Cat Detected,2026-07-02 19:11,-
+LR4-2,Pet Weight Recorded,2026-07-02 19:12,15.81 lbs
+LR4-2,Clean Cycles,2026-07-02 19:19,2027
+LR4-2,Clean Cycle In Progress,2026-07-02 19:19,-
+LR4-2,DFILevelPercent,2026-07-02 19:20,-
+LR4-2,Clean Cycle Complete,2026-07-02 19:21,-
+LR4-2,Cat Detected,2026-07-03 01:01,-
+LR4-2,Pet Weight Recorded,2026-07-03 01:02,19.43 lbs
+LR4-2,Clean Cycle In Progress,2026-07-03 01:09,-
+LR4-2,Clean Cycles,2026-07-03 01:09,2028
+LR4-2,DFILevelPercent,2026-07-03 01:10,-
+LR4-2,Clean Cycle Complete,2026-07-03 01:11,-
+LR4-1,Cat Detected,2026-07-03 04:56,-
+LR4-1,Pet Weight Recorded,2026-07-03 04:57,16.24 lbs
+LR4-2,Cat Detected,2026-07-03 04:57,-
+LR4-2,Pet Weight Recorded,2026-07-03 04:58,16.19 lbs
+LR4-1,Clean Cycle In Progress,2026-07-03 05:04,-
+LR4-1,Clean Cycles,2026-07-03 05:04,2374
+LR4-1,DFILevelPercent,2026-07-03 05:05,-
+LR4-2,Clean Cycles,2026-07-03 05:05,2029
+LR4-2,Clean Cycle In Progress,2026-07-03 05:05,-
+LR4-1,Clean Cycle Complete,2026-07-03 05:06,-
+LR4-2,DFILevelPercent,2026-07-03 05:06,-
+LR4-2,Clean Cycle Complete,2026-07-03 05:07,-
+LR4-1,Pet Weight Recorded,2026-07-03 05:17,11.44 lbs
+LR4-1,Cat Detected,2026-07-03 05:17,-
+LR4-1,Clean Cycle In Progress,2026-07-03 05:24,-
+LR4-1,Clean Cycles,2026-07-03 05:24,2375
+LR4-1,DFILevelPercent,2026-07-03 05:26,-
+LR4-1,Clean Cycle Complete,2026-07-03 05:27,-
+LR4-1,Cat Detected,2026-07-03 07:11,-
+LR4-1,Pet Weight Recorded,2026-07-03 07:12,11.36 lbs
+LR4-1,Clean Cycle In Progress,2026-07-03 07:19,-
+LR4-1,Clean Cycles,2026-07-03 07:19,2376
+LR4-1,DFILevelPercent,2026-07-03 07:20,-
+LR4-1,Clean Cycle Complete,2026-07-03 07:22,-
+LR4-2,Cat Detected,2026-07-03 16:01,-
+LR4-2,Pet Weight Recorded,2026-07-03 16:02,18.99 lbs
+LR4-2,Pet Weight Recorded,2026-07-03 16:05,11.42 lbs
+LR4-2,Clean Cycles,2026-07-03 16:12,2030
+LR4-2,Clean Cycle In Progress,2026-07-03 16:12,-
+LR4-2,DFILevelPercent,2026-07-03 16:13,-
+LR4-2,Clean Cycle Complete,2026-07-03 16:15,-
+LR4-1,Cat Detected,2026-07-03 18:23,-
+LR4-1,Pet Weight Recorded,2026-07-03 18:24,16.32 lbs
+LR4-1,Clean Cycle In Progress,2026-07-03 18:31,-
+LR4-1,Clean Cycles,2026-07-03 18:31,2377
+LR4-1,DFILevelPercent,2026-07-03 18:32,-
+LR4-1,Clean Cycle Complete,2026-07-03 18:34,-
+LR4-2,Cat Detected,2026-07-03 19:45,-
+LR4-2,Pet Weight Recorded,2026-07-03 19:46,19.78 lbs
+LR4-2,Clean Cycle In Progress,2026-07-03 19:53,-
+LR4-2,Clean Cycles,2026-07-03 19:53,2031
+LR4-2,DFILevelPercent,2026-07-03 19:54,-
+LR4-2,Clean Cycle Complete,2026-07-03 19:55,-
+LR4-1,Cat Detected,2026-07-04 08:33,-
+LR4-1,Pet Weight Recorded,2026-07-04 08:34,16.24 lbs
+LR4-2,Cat Detected,2026-07-04 08:34,-
+LR4-2,Pet Weight Recorded,2026-07-04 08:35,16 lbs
+LR4-1,Pet Weight Recorded,2026-07-04 08:37,11.48 lbs
+LR4-1,Pet Weight Recorded,2026-07-04 08:38,11.44 lbs
+LR4-1,Pet Weight Recorded,2026-07-04 08:40,11.56 lbs
+LR4-2,Clean Cycles,2026-07-04 08:45,2032
+LR4-2,Clean Cycle In Progress,2026-07-04 08:45,-
+LR4-2,DFILevelPercent,2026-07-04 08:46,-
+LR4-1,Clean Cycle In Progress,2026-07-04 08:47,-
+LR4-1,Clean Cycles,2026-07-04 08:47,2378
+LR4-2,Clean Cycle Complete,2026-07-04 08:47,-
+LR4-1,DFILevelPercent,2026-07-04 08:48,-
+LR4-1,Clean Cycle Complete,2026-07-04 08:49,-
+LR4-2,Cat Detected,2026-07-04 18:23,-
+LR4-2,Pet Weight Recorded,2026-07-04 18:24,18.94 lbs
+LR4-2,Clean Cycle In Progress,2026-07-04 18:31,-
+LR4-2,Clean Cycles,2026-07-04 18:31,2033
+LR4-2,DFILevelPercent,2026-07-04 18:32,-
+LR4-2,Clean Cycle Complete,2026-07-04 18:33,-
+LR4-1,Cat Detected,2026-07-04 19:56,-
+LR4-1,Pet Weight Recorded,2026-07-04 19:57,11.39 lbs
+LR4-1,Clean Cycles,2026-07-04 20:04,2379
+LR4-1,Clean Cycle In Progress,2026-07-04 20:04,-
+LR4-1,DFILevelPercent,2026-07-04 20:05,-
+LR4-1,Clean Cycle Complete,2026-07-04 20:06,-
+LR4-2,Cat Detected,2026-07-04 20:37,-
+LR4-2,Pet Weight Recorded,2026-07-04 20:38,18.56 lbs
+LR4-2,Clean Cycle In Progress,2026-07-04 20:45,-
+LR4-2,Clean Cycles,2026-07-04 20:45,2034
+LR4-2,DFILevelPercent,2026-07-04 20:46,-
+LR4-2,Clean Cycle Complete,2026-07-04 20:47,-
+LR4-2,Pet Weight Recorded,2026-07-04 20:50,16.06 lbs
+LR4-2,Cat Detected,2026-07-04 20:50,-
+LR4-2,Clean Cycle In Progress,2026-07-04 20:57,-
+LR4-2,Clean Cycles,2026-07-04 20:57,2035
+LR4-2,DFILevelPercent,2026-07-04 20:58,-
+LR4-2,Clean Cycle Complete,2026-07-04 21:00,-
+LR4-2,Pet Weight Recorded,2026-07-05 05:05,18.67 lbs
+LR4-2,Cat Detected,2026-07-05 05:05,-
+LR4-2,Clean Cycle In Progress,2026-07-05 05:12,-
+LR4-2,Clean Cycles,2026-07-05 05:12,2036
+LR4-2,Cat Sensor Interrupted,2026-07-05 05:13,-
+LR4-2,DFILevelPercent,2026-07-05 05:14,-
+LR4-2,Clean Cycle Complete,2026-07-05 05:15,-
+LR4-2,Cat Detected,2026-07-05 06:54,-
+LR4-2,Pet Weight Recorded,2026-07-05 06:55,11.32 lbs
+LR4-2,Clean Cycle In Progress,2026-07-05 07:02,-
+LR4-2,Clean Cycles,2026-07-05 07:02,2037
+LR4-2,DFILevelPercent,2026-07-05 07:04,-
+LR4-2,Clean Cycle Complete,2026-07-05 07:05,-
+LR4-1,Cat Detected,2026-07-05 08:36,-
+LR4-1,Pet Weight Recorded,2026-07-05 08:37,16.23 lbs
+LR4-2,Cat Detected,2026-07-05 08:37,-
+LR4-2,Pet Weight Recorded,2026-07-05 08:38,15.96 lbs
+LR4-1,Pet Weight Recorded,2026-07-05 08:41,11.54 lbs
+LR4-2,Clean Cycle In Progress,2026-07-05 08:46,-
+LR4-2,Clean Cycles,2026-07-05 08:46,2038
+LR4-2,DFILevelPercent,2026-07-05 08:47,-
+LR4-1,Clean Cycle In Progress,2026-07-05 08:48,-
+LR4-1,Clean Cycles,2026-07-05 08:48,2380
+LR4-1,DFILevelPercent,2026-07-05 08:49,-
+LR4-1,Cat Sensor Interrupted,2026-07-05 08:49,-
+LR4-2,Clean Cycle Complete,2026-07-05 08:49,-
+LR4-1,Clean Cycle Complete,2026-07-05 08:50,-
+LR4-1,Clean Cycles,2026-07-05 16:16,2381
+LR4-1,Clean Cycle In Progress,2026-07-05 16:16,-
+LR4-1,Cat Sensor Interrupted,2026-07-05 16:17,-
+LR4-2,Cat Detected,2026-07-05 16:17,-
+LR4-1,Cat Sensor Interrupted,2026-07-05 16:18,-
+LR4-1,DFILevelPercent,2026-07-05 16:18,-
+LR4-1,Cat Detected,2026-07-05 16:20,-
+LR4-1,Clean Cycle Complete,2026-07-05 16:20,-
+LR4-1,Clean Cycles,2026-07-05 16:28,2382
+LR4-1,Clean Cycle In Progress,2026-07-05 16:28,-
+LR4-2,Clean Cycle In Progress,2026-07-05 16:28,-
+LR4-2,Clean Cycles,2026-07-05 16:28,2039
+LR4-1,DFILevelPercent,2026-07-05 16:29,-
+LR4-2,DFILevelPercent,2026-07-05 16:29,-
+LR4-1,Clean Cycle Complete,2026-07-05 16:30,-
+LR4-2,Clean Cycle Complete,2026-07-05 16:30,-
+LR4-2,Clean Cycle In Progress,2026-07-05 18:25,-
+LR4-2,Clean Cycles,2026-07-05 18:25,2040
+LR4-2,DFILevelPercent,2026-07-05 18:26,-
+LR4-2,Clean Cycle Complete,2026-07-05 18:27,-
+LR4-2,Cat Detected,2026-07-05 21:02,-
+LR4-2,Pet Weight Recorded,2026-07-05 21:04,19.85 lbs
+LR4-2,Clean Cycle In Progress,2026-07-05 21:11,-
+LR4-2,Clean Cycles,2026-07-05 21:11,2041
+LR4-2,DFILevelPercent,2026-07-05 21:12,-
+LR4-2,Clean Cycle Complete,2026-07-05 21:13,-
+LR4-1,Cat Detected,2026-07-05 22:45,-
+LR4-2,Cat Detected,2026-07-05 22:45,-
+LR4-2,Pet Weight Recorded,2026-07-05 22:46,11.55 lbs
+LR4-1,Clean Cycle In Progress,2026-07-05 22:52,-
+LR4-1,Clean Cycles,2026-07-05 22:52,2383
+LR4-1,DFILevelPercent,2026-07-05 22:53,-
+LR4-2,Clean Cycles,2026-07-05 22:53,2042
+LR4-2,Clean Cycle In Progress,2026-07-05 22:53,-
+LR4-1,Clean Cycle Complete,2026-07-05 22:54,-
+LR4-2,DFILevelPercent,2026-07-05 22:54,-
+LR4-2,Clean Cycle Complete,2026-07-05 22:56,-
+LR4-2,Cat Detected,2026-07-06 01:22,-
+LR4-1,Cat Detected,2026-07-06 01:23,-
+LR4-2,Pet Weight Recorded,2026-07-06 01:23,15.21 lbs
+LR4-1,Pet Weight Recorded,2026-07-06 01:24,16.11 lbs
+LR4-2,Clean Cycle In Progress,2026-07-06 01:30,-
+LR4-2,Clean Cycles,2026-07-06 01:30,2043
+LR4-1,Clean Cycles,2026-07-06 01:31,2384
+LR4-1,Clean Cycle In Progress,2026-07-06 01:31,-
+LR4-2,DFILevelPercent,2026-07-06 01:31,-
+LR4-1,DFILevelPercent,2026-07-06 01:32,-
+LR4-2,Clean Cycle Complete,2026-07-06 01:32,-
+LR4-1,Clean Cycle Complete,2026-07-06 01:33,-
+LR4-2,Cat Detected,2026-07-06 03:58,-
+LR4-2,Pet Weight Recorded,2026-07-06 03:59,19.57 lbs
+LR4-2,Clean Cycles,2026-07-06 04:06,2044
+LR4-2,Clean Cycle In Progress,2026-07-06 04:06,-
+LR4-2,DFILevelPercent,2026-07-06 04:07,-
+LR4-2,Clean Cycle Complete,2026-07-06 04:08,-
+LR4-1,Cat Detected,2026-07-06 08:15,-
+LR4-1,Pet Weight Recorded,2026-07-06 08:16,11.51 lbs
+LR4-1,Clean Cycle In Progress,2026-07-06 08:23,-
+LR4-1,Clean Cycles,2026-07-06 08:23,2385
+LR4-1,DFILevelPercent,2026-07-06 08:25,-
+LR4-1,Clean Cycle Complete,2026-07-06 08:26,-
+LR4-1,Cat Detected,2026-07-06 09:55,-
+LR4-1,Pet Weight Recorded,2026-07-06 09:56,11.5 lbs
+LR4-1,Clean Cycles,2026-07-06 10:03,2386
+LR4-1,Clean Cycle In Progress,2026-07-06 10:03,-
+LR4-1,DFILevelPercent,2026-07-06 10:04,-
+LR4-1,Clean Cycle Complete,2026-07-06 10:05,-
+LR4-1,Cat Detected,2026-07-06 17:34,-
+LR4-1,Pet Weight Recorded,2026-07-06 17:35,16.38 lbs
+LR4-1,Clean Cycles,2026-07-06 17:42,2387
+LR4-1,Clean Cycle In Progress,2026-07-06 17:42,-
+LR4-1,DFILevelPercent,2026-07-06 17:43,-
+LR4-1,Clean Cycle Complete,2026-07-06 17:44,-
+LR4-2,Cat Detected,2026-07-06 18:19,-
+LR4-2,Pet Weight Recorded,2026-07-06 18:20,19.18 lbs
+LR4-2,Clean Cycle In Progress,2026-07-06 18:27,-
+LR4-2,Clean Cycles,2026-07-06 18:27,2045
+LR4-2,DFILevelPercent,2026-07-06 18:28,-
+LR4-2,Clean Cycle Complete,2026-07-06 18:29,-
+LR4-2,Cat Detected,2026-07-06 21:58,-
+LR4-2,Pet Weight Recorded,2026-07-06 21:59,18.63 lbs
+LR4-2,Clean Cycle In Progress,2026-07-06 22:06,-
+LR4-2,Clean Cycles,2026-07-06 22:06,2046
+LR4-2,DFILevelPercent,2026-07-06 22:07,-
+LR4-2,Clean Cycle Complete,2026-07-06 22:08,-
+LR4-2,Cat Detected,2026-07-07 04:41,-
+LR4-2,Pet Weight Recorded,2026-07-07 04:44,11.83 lbs
+LR4-2,Clean Cycles,2026-07-07 04:51,2047
+LR4-2,Clean Cycle In Progress,2026-07-07 04:51,-
+LR4-2,DFILevelPercent,2026-07-07 04:52,-
+LR4-2,Clean Cycle Complete,2026-07-07 04:53,-
+LR4-2,Cat Detected,2026-07-07 07:32,-
+LR4-2,Pet Weight Recorded,2026-07-07 07:33,15.89 lbs
+LR4-2,Clean Cycles,2026-07-07 07:41,2048
+LR4-2,Clean Cycle In Progress,2026-07-07 07:41,-
+LR4-2,Cat Sensor Interrupted,2026-07-07 07:42,-
+LR4-2,DFILevelPercent,2026-07-07 07:44,-
+LR4-2,Clean Cycle Complete,2026-07-07 07:45,-
+LR4-2,Cat Detected,2026-07-07 12:15,-
+LR4-2,Pet Weight Recorded,2026-07-07 12:16,15.93 lbs
+LR4-2,Clean Cycles,2026-07-07 12:23,2049
+LR4-2,Clean Cycle In Progress,2026-07-07 12:23,-
+LR4-2,DFILevelPercent,2026-07-07 12:24,-
+LR4-2,Clean Cycle Complete,2026-07-07 12:25,-
+LR4-2,Cat Detected,2026-07-07 12:35,-
+LR4-2,Pet Weight Recorded,2026-07-07 12:36,20.12 lbs
+LR4-2,Clean Cycle In Progress,2026-07-07 12:44,-
+LR4-2,Clean Cycles,2026-07-07 12:44,2050
+LR4-2,DFILevelPercent,2026-07-07 12:45,-
+LR4-2,Clean Cycle Complete,2026-07-07 12:46,-
+LR4-1,Cat Detected,2026-07-07 16:44,-
+LR4-2,Clean Cycle In Progress,2026-07-07 16:44,-
+LR4-2,Clean Cycles,2026-07-07 16:44,2051
+LR4-2,DFILevelPercent,2026-07-07 16:45,-
+LR4-1,Clean Cycle In Progress,2026-07-07 16:46,-
+LR4-1,Clean Cycles,2026-07-07 16:46,2388
+LR4-2,Clean Cycle Complete,2026-07-07 16:46,-
+LR4-1,DFILevelPercent,2026-07-07 16:47,-
+LR4-1,Clean Cycle Complete,2026-07-07 16:48,-
+LR4-2,Cat Detected,2026-07-07 19:29,-
+LR4-2,Pet Weight Recorded,2026-07-07 19:30,19.78 lbs
+LR4-2,Pet Weight Recorded,2026-07-07 19:33,11.43 lbs
+LR4-2,Pet Weight Recorded,2026-07-07 19:34,12.12 lbs
+LR4-1,Cat Detected,2026-07-07 19:39,-
+LR4-2,Clean Cycles,2026-07-07 19:46,2052
+LR4-2,Clean Cycle In Progress,2026-07-07 19:46,-
+LR4-1,Clean Cycles,2026-07-07 19:47,2389
+LR4-1,Clean Cycle In Progress,2026-07-07 19:47,-
+LR4-2,DFILevelPercent,2026-07-07 19:47,-
+LR4-1,DFILevelPercent,2026-07-07 19:48,-
+LR4-1,Clean Cycle Complete,2026-07-07 19:49,-
+LR4-2,Clean Cycle Complete,2026-07-07 19:49,-
+LR4-2,Cat Detected,2026-07-08 03:31,-
+LR4-2,Pet Weight Recorded,2026-07-08 03:32,19.82 lbs
+LR4-2,Clean Cycle In Progress,2026-07-08 03:39,-
+LR4-2,Clean Cycles,2026-07-08 03:39,2053
+LR4-2,Cat Sensor Interrupted,2026-07-08 03:40,-
+LR4-2,DFILevelPercent,2026-07-08 03:42,-
+LR4-2,Clean Cycle Complete,2026-07-08 03:43,-
+LR4-2,Cat Detected,2026-07-08 07:16,-
+LR4-2,Pet Weight Recorded,2026-07-08 07:18,11.63 lbs
+LR4-2,Clean Cycle In Progress,2026-07-08 07:25,-
+LR4-2,Clean Cycles,2026-07-08 07:25,2054
+LR4-2,DFILevelPercent,2026-07-08 07:26,-
+LR4-2,Clean Cycle Complete,2026-07-08 07:27,-
+LR4-1,Cat Detected,2026-07-08 09:52,-
+LR4-1,Pet Weight Recorded,2026-07-08 09:53,11.44 lbs
+LR4-1,Clean Cycle In Progress,2026-07-08 10:00,-
+LR4-1,Clean Cycles,2026-07-08 10:00,2390
+LR4-1,DFILevelPercent,2026-07-08 10:02,-
+LR4-1,Clean Cycle Complete,2026-07-08 10:03,-
+LR4-1,Cat Detected,2026-07-08 10:09,-
+LR4-1,Pet Weight Recorded,2026-07-08 10:10,16.41 lbs
+LR4-2,Cat Detected,2026-07-08 10:10,-
+LR4-2,Pet Weight Recorded,2026-07-08 10:11,16 lbs
+LR4-1,Clean Cycles,2026-07-08 10:17,2391
+LR4-1,Clean Cycle In Progress,2026-07-08 10:17,-
+LR4-1,DFILevelPercent,2026-07-08 10:18,-
+LR4-2,Clean Cycle In Progress,2026-07-08 10:18,-
+LR4-2,Clean Cycles,2026-07-08 10:18,2055
+LR4-2,DFILevelPercent,2026-07-08 10:19,-
+LR4-1,Clean Cycle Complete,2026-07-08 10:20,-
+LR4-2,Clean Cycle Complete,2026-07-08 10:21,-
+LR4-1,Cat Detected,2026-07-08 20:19,-
+LR4-1,Pet Weight Recorded,2026-07-08 20:21,11.37 lbs
+LR4-1,Clean Cycle In Progress,2026-07-08 20:28,-
+LR4-1,Clean Cycles,2026-07-08 20:28,2392
+LR4-1,DFILevelPercent,2026-07-08 20:29,-
+LR4-1,Clean Cycle Complete,2026-07-08 20:30,-
+LR4-1,Cat Detected,2026-07-08 20:42,-
+LR4-2,Cat Detected,2026-07-08 20:42,-
+LR4-1,Pet Weight Recorded,2026-07-08 20:43,19.42 lbs
+LR4-2,Clean Cycles,2026-07-08 20:49,2056
+LR4-2,Clean Cycle In Progress,2026-07-08 20:49,-
+LR4-1,Clean Cycles,2026-07-08 20:50,2393
+LR4-1,Clean Cycle In Progress,2026-07-08 20:50,-
+LR4-2,DFILevelPercent,2026-07-08 20:50,-
+LR4-2,Clean Cycle Complete,2026-07-08 20:51,-
+LR4-1,DFILevelPercent,2026-07-08 20:52,-
+LR4-1,Clean Cycle Complete,2026-07-08 20:53,-
+LR4-2,Cat Detected,2026-07-08 21:06,-
+LR4-2,Clean Cycle In Progress,2026-07-08 21:14,-
+LR4-2,Clean Cycles,2026-07-08 21:14,2057
+LR4-2,Cat Sensor Interrupted,2026-07-08 21:15,-
+LR4-2,DFILevelPercent,2026-07-08 21:16,-
+LR4-2,Clean Cycle Complete,2026-07-08 21:18,-
+LR4-1,Cat Detected,2026-07-09 03:53,-
+LR4-1,Pet Weight Recorded,2026-07-09 03:54,16.27 lbs
+LR4-1,Clean Cycle In Progress,2026-07-09 04:01,-
+LR4-1,Clean Cycles,2026-07-09 04:01,2394
+LR4-1,DFILevelPercent,2026-07-09 04:02,-
+LR4-1,Clean Cycle Complete,2026-07-09 04:03,-
+LR4-2,Cat Detected,2026-07-09 05:06,-
+LR4-2,Pet Weight Recorded,2026-07-09 05:07,11.36 lbs
+LR4-2,Clean Cycles,2026-07-09 05:14,2058
+LR4-2,Clean Cycle In Progress,2026-07-09 05:14,-
+LR4-2,DFILevelPercent,2026-07-09 05:15,-
+LR4-2,Clean Cycle Complete,2026-07-09 05:16,-
+LR4-1,Cat Detected,2026-07-09 18:29,-
+LR4-1,Pet Weight Recorded,2026-07-09 18:30,16.35 lbs
+LR4-2,Cat Detected,2026-07-09 18:30,-
+LR4-2,Pet Weight Recorded,2026-07-09 18:31,16.12 lbs
+LR4-1,Clean Cycles,2026-07-09 18:37,2395
+LR4-1,Clean Cycle In Progress,2026-07-09 18:37,-
+LR4-1,DFILevelPercent,2026-07-09 18:38,-
+LR4-2,Clean Cycle In Progress,2026-07-09 18:38,-
+LR4-2,Clean Cycles,2026-07-09 18:38,2059
+LR4-1,Clean Cycle Complete,2026-07-09 18:39,-
+LR4-2,Cat Sensor Interrupted,2026-07-09 18:39,-
+LR4-2,DFILevelPercent,2026-07-09 18:40,-
+LR4-2,Clean Cycle Complete,2026-07-09 18:42,-
+LR4-2,Cat Detected,2026-07-09 21:02,-
+LR4-2,Pet Weight Recorded,2026-07-09 21:03,18.97 lbs
+LR4-2,Clean Cycle In Progress,2026-07-09 21:10,-
+LR4-2,Clean Cycles,2026-07-09 21:10,2060
+LR4-2,Cat Sensor Interrupted,2026-07-09 21:11,-
+LR4-2,DFILevelPercent,2026-07-09 21:12,-
+LR4-2,Clean Cycle Complete,2026-07-09 21:13,-
+LR4-2,Cat Detected,2026-07-10 00:15,-
+LR4-2,Pet Weight Recorded,2026-07-10 00:16,19.55 lbs
+LR4-2,Clean Cycle In Progress,2026-07-10 00:23,-
+LR4-2,Clean Cycles,2026-07-10 00:23,2061
+LR4-2,DFILevelPercent,2026-07-10 00:24,-
+LR4-2,Clean Cycle Complete,2026-07-10 00:25,-
+LR4-1,Cat Detected,2026-07-10 00:45,-
+LR4-1,Pet Weight Recorded,2026-07-10 00:46,11.36 lbs
+LR4-1,Pet Weight Recorded,2026-07-10 00:47,11.27 lbs
+LR4-1,Clean Cycle In Progress,2026-07-10 00:54,-
+LR4-1,Clean Cycles,2026-07-10 00:54,2396
+LR4-1,DFILevelPercent,2026-07-10 00:55,-
+LR4-1,Cat Sensor Interrupted,2026-07-10 00:55,-
+LR4-1,Clean Cycle Complete,2026-07-10 00:56,-
+LR4-2,Cat Detected,2026-07-10 04:55,-
+LR4-2,Pet Weight Recorded,2026-07-10 04:57,11.55 lbs
+LR4-2,Clean Cycles,2026-07-10 05:04,2062
+LR4-2,Clean Cycle In Progress,2026-07-10 05:04,-
+LR4-2,DFILevelPercent,2026-07-10 05:05,-
+LR4-2,Clean Cycle Complete,2026-07-10 05:06,-
+LR4-2,Cat Detected,2026-07-10 07:08,-
+LR4-2,Pet Weight Recorded,2026-07-10 07:09,16.27 lbs
+LR4-1,Pet Weight Recorded,2026-07-10 07:10,16.12 lbs
+LR4-1,Cat Detected,2026-07-10 07:10,-
+LR4-2,Clean Cycle In Progress,2026-07-10 07:16,-
+LR4-2,Clean Cycles,2026-07-10 07:16,2063
+LR4-1,Clean Cycle In Progress,2026-07-10 07:18,-
+LR4-1,Clean Cycles,2026-07-10 07:18,2397
+LR4-2,DFILevelPercent,2026-07-10 07:18,-
+LR4-1,DFILevelPercent,2026-07-10 07:19,-
+LR4-2,Clean Cycle Complete,2026-07-10 07:19,-
+LR4-1,Clean Cycle Complete,2026-07-10 07:20,-
+LR4-2,Cat Detected,2026-07-10 09:34,-
+LR4-2,Pet Weight Recorded,2026-07-10 09:35,11.16 lbs
+LR4-2,Clean Cycles,2026-07-10 09:42,2064
+LR4-2,Clean Cycle In Progress,2026-07-10 09:42,-
+LR4-2,DFILevelPercent,2026-07-10 09:43,-
+LR4-2,Clean Cycle Complete,2026-07-10 09:44,-
+LR4-2,Clean Cycle In Progress,2026-07-10 13:56,-
+LR4-2,Clean Cycles,2026-07-10 13:56,2065
+LR4-1,Clean Cycle In Progress,2026-07-10 13:57,-
+LR4-1,Clean Cycles,2026-07-10 13:57,2398
+LR4-2,DFILevelPercent,2026-07-10 13:57,-
+LR4-1,DFILevelPercent,2026-07-10 13:58,-
+LR4-2,Clean Cycle Complete,2026-07-10 13:58,-
+LR4-1,Clean Cycle Complete,2026-07-10 13:59,-
+LR4-2,Clean Cycles,2026-07-10 14:04,2066
+LR4-2,Clean Cycle In Progress,2026-07-10 14:04,-
+LR4-2,DFILevelPercent,2026-07-10 14:05,-
+LR4-2,Clean Cycle Complete,2026-07-10 14:06,-
+LR4-1,Clean Cycle In Progress,2026-07-10 14:13,-
+LR4-1,Clean Cycles,2026-07-10 14:13,2399
+LR4-1,Cat Detected,2026-07-10 14:13,-
+LR4-1,DFILevelPercent,2026-07-10 15:35,-
+LR4-1,Clean Cycle Complete,2026-07-10 15:36,-
+LR4-2,Pet Weight Recorded,2026-07-10 16:51,15.82 lbs
+LR4-2,Cat Detected,2026-07-10 16:51,-
+LR4-2,Cat Detected,2026-07-10 19:29,-
+LR4-2,Pet Weight Recorded,2026-07-10 19:30,16.56 lbs
+LR4-2,Clean Cycle In Progress,2026-07-10 19:37,-
+LR4-2,Clean Cycles,2026-07-10 19:37,2067
+LR4-2,DFILevelPercent,2026-07-10 19:38,-
+LR4-2,Clean Cycle Complete,2026-07-10 19:40,-
+LR4-2,Cat Detected,2026-07-10 21:09,-
+LR4-2,Pet Weight Recorded,2026-07-10 21:11,19.16 lbs
+LR4-2,Clean Cycle In Progress,2026-07-10 21:18,-
+LR4-2,Clean Cycles,2026-07-10 21:18,2068
+LR4-2,DFILevelPercent,2026-07-10 21:19,-
+LR4-2,Clean Cycle Complete,2026-07-10 21:20,-
+LR4-2,Cat Detected,2026-07-11 02:27,-
+LR4-2,Pet Weight Recorded,2026-07-11 02:28,20.01 lbs
+LR4-2,Clean Cycle In Progress,2026-07-11 02:35,-
+LR4-2,Clean Cycles,2026-07-11 02:35,2069
+LR4-2,DFILevelPercent,2026-07-11 02:36,-
+LR4-2,Clean Cycle Complete,2026-07-11 02:37,-
+LR4-2,Cat Detected,2026-07-11 04:21,-
+LR4-2,Pet Weight Recorded,2026-07-11 04:22,14.7 lbs
+LR4-2,Clean Cycles,2026-07-11 04:29,2070
+LR4-2,Clean Cycle In Progress,2026-07-11 04:29,-
+LR4-2,DFILevelPercent,2026-07-11 04:30,-
+LR4-2,Clean Cycle Complete,2026-07-11 04:31,-
+LR4-2,Cat Detected,2026-07-11 05:52,-
+LR4-2,Pet Weight Recorded,2026-07-11 05:54,11.48 lbs
+LR4-2,Clean Cycle In Progress,2026-07-11 06:01,-
+LR4-2,Clean Cycles,2026-07-11 06:01,2071
+LR4-2,DFILevelPercent,2026-07-11 06:02,-
+LR4-2,Clean Cycle Complete,2026-07-11 06:03,-
+LR4-2,Cat Detected,2026-07-11 07:06,-
+LR4-2,Pet Weight Recorded,2026-07-11 07:07,11.51 lbs
+LR4-2,Clean Cycles,2026-07-11 07:14,2072
+LR4-2,Clean Cycle In Progress,2026-07-11 07:14,-
+LR4-2,DFILevelPercent,2026-07-11 07:16,-
+LR4-2,Clean Cycle Complete,2026-07-11 07:17,-
+LR4-2,Cat Detected,2026-07-11 18:00,-
+LR4-1,Cat Detected,2026-07-11 18:01,-
+LR4-2,Pet Weight Recorded,2026-07-11 18:01,16.23 lbs
+LR4-1,Pet Weight Recorded,2026-07-11 18:02,16.32 lbs
+LR4-2,Clean Cycle In Progress,2026-07-11 18:08,-
+LR4-2,Clean Cycles,2026-07-11 18:08,2073
+LR4-1,Clean Cycles,2026-07-11 18:09,2400
+LR4-1,Clean Cycle In Progress,2026-07-11 18:09,-
+LR4-2,DFILevelPercent,2026-07-11 18:09,-
+LR4-1,DFILevelPercent,2026-07-11 18:10,-
+LR4-2,Clean Cycle Complete,2026-07-11 18:10,-
+LR4-1,Clean Cycle Complete,2026-07-11 18:11,-
+LR4-1,Cat Detected,2026-07-11 19:31,-
+LR4-1,Pet Weight Recorded,2026-07-11 19:32,11.59 lbs
+LR4-1,Clean Cycle In Progress,2026-07-11 19:39,-
+LR4-1,Clean Cycles,2026-07-11 19:39,2401
+LR4-1,DFILevelPercent,2026-07-11 19:40,-
+LR4-1,Clean Cycle Complete,2026-07-11 19:41,-
+LR4-2,Cat Detected,2026-07-11 20:24,-
+LR4-2,Pet Weight Recorded,2026-07-11 20:26,19.17 lbs
+LR4-2,Cat Sensor Interrupted,2026-07-11 20:33,-
+LR4-2,Clean Cycles,2026-07-11 20:33,2074
+LR4-2,Clean Cycle In Progress,2026-07-11 20:33,-
+LR4-2,DFILevelPercent,2026-07-11 20:35,-
+LR4-2,Clean Cycle Complete,2026-07-11 20:36,-
+LR4-2,Cat Detected,2026-07-12 05:19,-
+LR4-2,Pet Weight Recorded,2026-07-12 05:20,18.83 lbs
+LR4-2,Clean Cycles,2026-07-12 05:27,2075
+LR4-2,Clean Cycle In Progress,2026-07-12 05:27,-
+LR4-2,DFILevelPercent,2026-07-12 05:28,-
+LR4-2,Clean Cycle Complete,2026-07-12 05:29,-
+LR4-1,Cat Detected,2026-07-12 06:23,-
+LR4-1,Pet Weight Recorded,2026-07-12 06:25,11.56 lbs
+LR4-2,Cat Detected,2026-07-12 06:30,-
+LR4-2,Pet Weight Recorded,2026-07-12 06:31,16.1 lbs
+LR4-1,Clean Cycle In Progress,2026-07-12 06:37,-
+LR4-1,Clean Cycles,2026-07-12 06:37,2402
+LR4-1,DFILevelPercent,2026-07-12 06:38,-
+LR4-2,Clean Cycles,2026-07-12 06:38,2076
+LR4-2,Clean Cycle In Progress,2026-07-12 06:38,-
+LR4-1,Clean Cycle Complete,2026-07-12 06:39,-
+LR4-2,DFILevelPercent,2026-07-12 06:39,-
+LR4-2,Clean Cycle Complete,2026-07-12 06:40,-
+LR4-1,Cat Detected,2026-07-12 06:50,-
+LR4-1,Pet Weight Recorded,2026-07-12 06:51,11.44 lbs
+LR4-1,Cat Sensor Interrupted,2026-07-12 06:58,-
+LR4-1,Clean Cycles,2026-07-12 06:58,2403
+LR4-1,Clean Cycle In Progress,2026-07-12 06:58,-
+LR4-1,DFILevelPercent,2026-07-12 07:00,-
+LR4-1,Clean Cycle Complete,2026-07-12 07:01,-
+LR4-1,Cat Detected,2026-07-12 20:13,-
+LR4-1,Pet Weight Recorded,2026-07-12 20:14,16.5 lbs
+LR4-1,Clean Cycle In Progress,2026-07-12 20:21,-
+LR4-1,Clean Cycles,2026-07-12 20:21,2404
+LR4-1,DFILevelPercent,2026-07-12 20:22,-
+LR4-1,Clean Cycle Complete,2026-07-12 20:23,-
+LR4-1,Cat Detected,2026-07-12 20:44,-
+LR4-1,Pet Weight Recorded,2026-07-12 20:45,16.41 lbs
+LR4-1,Clean Cycles,2026-07-12 20:52,2405
+LR4-1,Clean Cycle In Progress,2026-07-12 20:52,-
+LR4-1,DFILevelPercent,2026-07-12 20:53,-
+LR4-1,Clean Cycle Complete,2026-07-12 20:54,-
+LR4-2,Cat Detected,2026-07-12 21:06,-
+LR4-2,Pet Weight Recorded,2026-07-12 21:07,18.8 lbs
+LR4-2,Clean Cycles,2026-07-12 21:15,2077
+LR4-2,Clean Cycle In Progress,2026-07-12 21:15,-
+LR4-2,DFILevelPercent,2026-07-12 21:16,-
+LR4-2,Clean Cycle Complete,2026-07-12 21:17,-
+LR4-1,Cat Detected,2026-07-13 06:07,-
+LR4-1,Pet Weight Recorded,2026-07-13 06:08,11.56 lbs
+LR4-1,Clean Cycles,2026-07-13 06:15,2406
+LR4-1,Clean Cycle In Progress,2026-07-13 06:15,-
+LR4-1,Cat Sensor Interrupted,2026-07-13 06:16,-
+LR4-2,Cat Detected,2026-07-13 06:16,-
+LR4-1,Cat Sensor Interrupted,2026-07-13 06:17,-
+LR4-2,Pet Weight Recorded,2026-07-13 06:17,15.89 lbs
+LR4-1,DFILevelPercent,2026-07-13 06:18,-
+LR4-1,Clean Cycle Complete,2026-07-13 06:19,-
+LR4-2,Clean Cycle In Progress,2026-07-13 06:24,-
+LR4-2,Clean Cycles,2026-07-13 06:24,2078
+LR4-2,DFILevelPercent,2026-07-13 06:25,-
+LR4-2,Clean Cycle Complete,2026-07-13 06:27,-
+LR4-2,Cat Detected,2026-07-13 07:49,-
+LR4-2,Pet Weight Recorded,2026-07-13 07:50,11.12 lbs
+LR4-2,Clean Cycle In Progress,2026-07-13 07:57,-
+LR4-2,Clean Cycles,2026-07-13 07:57,2079
+LR4-2,Cat Sensor Interrupted,2026-07-13 07:58,-
+LR4-2,DFILevelPercent,2026-07-13 07:59,-
+LR4-2,Clean Cycle Complete,2026-07-13 08:00,-
+LR4-2,Cat Detected,2026-07-13 08:18,-
+LR4-2,Pet Weight Recorded,2026-07-13 08:19,19.82 lbs
+LR4-2,Pet Weight Recorded,2026-07-13 08:26,10.43 lbs
+LR4-2,Clean Cycle In Progress,2026-07-13 08:33,-
+LR4-2,Clean Cycles,2026-07-13 08:33,2080
+LR4-2,DFILevelPercent,2026-07-13 08:34,-
+LR4-2,Clean Cycle Complete,2026-07-13 08:35,-
+LR4-2,Cat Detected,2026-07-13 18:50,-
+LR4-2,Pet Weight Recorded,2026-07-13 18:51,11.35 lbs
+LR4-2,Clean Cycles,2026-07-13 18:58,2081
+LR4-2,Clean Cycle In Progress,2026-07-13 18:58,-
+LR4-2,DFILevelPercent,2026-07-13 19:00,-
+LR4-2,Clean Cycle Complete,2026-07-13 19:01,-
+LR4-2,Cat Detected,2026-07-13 19:08,-
+LR4-2,Clean Cycles,2026-07-13 19:15,2082
+LR4-2,Clean Cycle In Progress,2026-07-13 19:15,-
+LR4-2,Cat Sensor Interrupted,2026-07-13 19:16,-
+LR4-2,DFILevelPercent,2026-07-13 19:16,-
+LR4-1,Pet Weight Recorded,2026-07-13 19:17,16.44 lbs
+LR4-1,Cat Detected,2026-07-13 19:17,-
+LR4-2,Clean Cycle Complete,2026-07-13 19:17,-
+LR4-1,Clean Cycles,2026-07-13 19:25,2407
+LR4-1,Clean Cycle In Progress,2026-07-13 19:25,-
+LR4-1,DFILevelPercent,2026-07-13 19:26,-
+LR4-1,Clean Cycle Complete,2026-07-13 19:27,-
+LR4-1,Cat Detected,2026-07-13 19:31,-
+LR4-1,Pet Weight Recorded,2026-07-13 19:32,16.55 lbs
+LR4-1,Clean Cycles,2026-07-13 19:39,2408
+LR4-1,Clean Cycle In Progress,2026-07-13 19:39,-
+LR4-1,DFILevelPercent,2026-07-13 19:40,-
+LR4-1,Clean Cycle Complete,2026-07-13 19:41,-
+LR4-2,Cat Detected,2026-07-13 19:58,-
+LR4-2,Pet Weight Recorded,2026-07-13 19:59,19.98 lbs
+LR4-2,Clean Cycles,2026-07-13 20:06,2083
+LR4-2,Clean Cycle In Progress,2026-07-13 20:06,-
+LR4-2,DFILevelPercent,2026-07-13 20:07,-
+LR4-2,Clean Cycle Complete,2026-07-13 20:08,-
+LR4-1,Cat Detected,2026-07-13 20:38,-
+LR4-1,Pet Weight Recorded,2026-07-13 20:39,11.44 lbs
+LR4-1,Clean Cycles,2026-07-13 20:46,2409
+LR4-1,Clean Cycle In Progress,2026-07-13 20:46,-
+LR4-1,DFILevelPercent,2026-07-13 20:47,-
+LR4-1,Clean Cycle Complete,2026-07-13 20:48,-
+LR4-2,Cat Detected,2026-07-14 07:41,-
+LR4-2,Pet Weight Recorded,2026-07-14 07:42,11.75 lbs
+LR4-2,Clean Cycle In Progress,2026-07-14 07:49,-
+LR4-2,Clean Cycles,2026-07-14 07:49,2084
+LR4-2,DFILevelPercent,2026-07-14 07:50,-
+LR4-2,Clean Cycle Complete,2026-07-14 07:51,-
+LR4-1,Clean Cycles,2026-07-14 09:39,2410
+LR4-1,Clean Cycle In Progress,2026-07-14 09:39,-
+LR4-2,Clean Cycle In Progress,2026-07-14 09:39,-
+LR4-2,Clean Cycles,2026-07-14 09:39,2085
+LR4-2,Cat Sensor Interrupted,2026-07-14 09:40,-
+LR4-1,DFILevelPercent,2026-07-14 09:41,-
+LR4-1,Clean Cycle Complete,2026-07-14 09:42,-
+LR4-2,DFILevelPercent,2026-07-14 09:42,-
+LR4-2,Clean Cycle Complete,2026-07-14 09:43,-
+LR4-1,Pet Weight Recorded,2026-07-14 09:46,16.53 lbs
+LR4-1,Cat Detected,2026-07-14 09:46,-
+LR4-1,Clean Cycle In Progress,2026-07-14 09:53,-
+LR4-1,Clean Cycles,2026-07-14 09:53,2411
+LR4-1,DFILevelPercent,2026-07-14 09:54,-
+LR4-1,Clean Cycle Complete,2026-07-14 09:56,-
+LR4-2,Pet Weight Recorded,2026-07-14 18:38,20.13 lbs
+LR4-2,Cat Detected,2026-07-14 18:38,-
+LR4-2,Clean Cycle In Progress,2026-07-14 18:45,-
+LR4-2,Clean Cycles,2026-07-14 18:45,2086
+LR4-2,DFILevelPercent,2026-07-14 18:47,-
+LR4-2,Cat Detected,2026-07-14 18:48,-
+LR4-2,Clean Cycle Complete,2026-07-14 18:48,-
+LR4-2,Pet Weight Recorded,2026-07-14 18:50,19.94 lbs
+LR4-2,Clean Cycle In Progress,2026-07-14 18:57,-
+LR4-2,Clean Cycles,2026-07-14 18:57,2087
+LR4-2,DFILevelPercent,2026-07-14 18:58,-
+LR4-2,Clean Cycle Complete,2026-07-14 18:59,-
+LR4-1,Cat Detected,2026-07-14 19:02,-
+LR4-1,Pet Weight Recorded,2026-07-14 19:04,11.5 lbs
+LR4-1,Clean Cycle In Progress,2026-07-14 19:11,-
+LR4-1,Clean Cycles,2026-07-14 19:11,2412
+LR4-1,DFILevelPercent,2026-07-14 19:12,-
+LR4-1,Clean Cycle Complete,2026-07-14 19:13,-
+LR4-1,Pet Weight Recorded,2026-07-14 19:42,11.42 lbs
+LR4-1,Cat Detected,2026-07-14 19:42,-
+LR4-2,Cat Detected,2026-07-14 19:42,-
+LR4-2,Pet Weight Recorded,2026-07-14 19:44,11.26 lbs
+LR4-1,Clean Cycle In Progress,2026-07-14 19:49,-
+LR4-1,Clean Cycles,2026-07-14 19:49,2413
+LR4-1,DFILevelPercent,2026-07-14 19:50,-
+LR4-2,Clean Cycle In Progress,2026-07-14 19:51,-
+LR4-2,Clean Cycles,2026-07-14 19:51,2088
+LR4-1,Clean Cycle Complete,2026-07-14 19:52,-
+LR4-2,DFILevelPercent,2026-07-14 19:52,-
+LR4-2,Clean Cycle Complete,2026-07-14 19:53,-
+LR4-1,Cat Detected,2026-07-15 04:04,-
+LR4-1,Pet Weight Recorded,2026-07-15 04:05,16.2 lbs
+LR4-1,Clean Cycle In Progress,2026-07-15 04:12,-
+LR4-1,Clean Cycles,2026-07-15 04:12,2414
+LR4-1,DFILevelPercent,2026-07-15 04:13,-
+LR4-1,Clean Cycle Complete,2026-07-15 04:14,-
+LR4-2,Clean Cycles,2026-07-15 11:34,2091
+LR4-2,Clean Cycle In Progress,2026-07-15 11:34,-
+LR4-2,Cat Sensor Interrupted,2026-07-15 11:35,-
+LR4-2,DFILevelPercent,2026-07-15 11:35,-
+LR4-2,Clean Cycle Complete,2026-07-15 11:36,-
